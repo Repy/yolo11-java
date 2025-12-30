@@ -1,0 +1,23 @@
+plugins {
+    id 'java-library'
+    id 'org.bytedeco.gradle-javacpp-platform' version "1.5.10"
+}
+
+group = "info.repy.java"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.bytedeco:opencv-platform:4.11.0-1.5.12")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
