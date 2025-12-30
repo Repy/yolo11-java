@@ -2,7 +2,6 @@ package info.repy.java.yolo11;
 
 import org.opencv.core.*;
 import org.opencv.dnn.Dnn;
-import org.opencv.dnn.Layer;
 import org.opencv.dnn.Net;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
@@ -34,7 +33,6 @@ public class Detection {
     private Detection(Net net, int modelImageSize) {
         net.setPreferableBackend(Dnn.DNN_BACKEND_OPENCV);
         net.setPreferableTarget(Dnn.DNN_TARGET_CPU);
-        Layer a = net.getLayer(net.getLayerId(net.getLayerNames().get(0)));
         this.model = net;
         this.modelImageSize = modelImageSize;
     }
@@ -93,7 +91,7 @@ public class Detection {
 
         for (int i = 0; i < rows; i++) {
             int base = i * cols;
-            float x = data[base + 0];
+            float x = data[base];
             float y = data[base + 1];
             float w = data[base + 2];
             float h = data[base + 3];
@@ -143,7 +141,7 @@ public class Detection {
                 new Scalar(196, 0, 196),
         };
         for (DetectObject obj : detected) {
-            Imgproc.rectangle(src, new Point(obj.getX(), obj.getY()), new Point(obj.getX() + obj.getW(), obj.getY() + obj.getH()), colors[obj.getClassId() % colors.length], 2);
+            Imgproc.rectangle(src, new Point(obj.x(), obj.y()), new Point(obj.x() + obj.w(), obj.y() + obj.h()), colors[obj.classId() % colors.length], 2);
         }
     }
 

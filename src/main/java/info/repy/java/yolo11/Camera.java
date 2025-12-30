@@ -4,7 +4,7 @@ import org.opencv.core.Mat;
 import org.opencv.videoio.VideoCapture;
 
 public class Camera {
-    private VideoCapture video = null;
+    private final VideoCapture video;
 
     public Camera() {
         this(0);
